@@ -1,0 +1,55 @@
+{
+  "name": "@nhgame/openclaw-robot",
+  "version": "0.1.0",
+  "description": "OpenClaw robot text channel plugin",
+  "type": "module",
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./api.js": "./dist/api.js",
+    "./runtime-api.js": "./dist/runtime-api.js"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "openclaw": "2026.6.2",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.6.2"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "runtimeExtensions": [
+      "./dist/index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.2"
+    },
+    "channel": {
+      "id": "robot",
+      "label": "Robot",
+      "selectionLabel": "Robot (HTTP Text)",
+      "detailLabel": "Robot",
+      "docsPath": "/channels/robot",
+      "docsLabel": "robot",
+      "blurb": "HTTP text bridge for robot devices that send text to OpenClaw and receive text replies.",
+      "systemImage": "bot",
+      "order": 95,
+      "quickstartAllowFrom": true
+    }
+  }
+}

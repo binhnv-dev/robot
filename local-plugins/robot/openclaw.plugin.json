@@ -1,0 +1,63 @@
+{
+  "id": "robot",
+  "activation": {
+    "onStartup": false
+  },
+  "channels": ["robot"],
+  "channelConfigs": {
+    "robot": {
+      "label": "Robot",
+      "description": "HTTP text bridge for robot devices that send text to OpenClaw and receive text replies.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "replyUrl": { "type": "string", "format": "uri" },
+          "webhookPath": { "type": "string", "minLength": 1 },
+          "webhookSecret": { "type": "string", "minLength": 1 },
+          "botUserId": { "type": "string" },
+          "botDisplayName": { "type": "string" },
+          "allowFrom": {
+            "type": "array",
+            "items": {
+              "anyOf": [{ "type": "string" }, { "type": "number" }]
+            }
+          },
+          "defaultTo": { "type": "string" },
+          "accounts": {
+            "type": "object",
+            "propertyNames": { "type": "string" },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "enabled": { "type": "boolean" },
+                "replyUrl": { "type": "string", "format": "uri" },
+                "webhookPath": { "type": "string", "minLength": 1 },
+                "webhookSecret": { "type": "string", "minLength": 1 },
+                "botUserId": { "type": "string" },
+                "botDisplayName": { "type": "string" },
+                "allowFrom": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [{ "type": "string" }, { "type": "number" }]
+                  }
+                },
+                "defaultTo": { "type": "string" }
+              }
+            }
+          },
+          "defaultAccount": { "type": "string" }
+        }
+      }
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}
